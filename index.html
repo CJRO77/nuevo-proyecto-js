@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de Gorras Deportivas</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="img/logocap.png" alt="Hoop & Diamond">
+        </div>
+
+        <h1>Hoop & Diamond</h1>
+
+        <div class="carrito">
+            <button id="verCarrito">
+                🛒 Carrito (<span id="contador">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="filtros">
+            <select id="filtroTipo">
+                <option value="todos">Todos los tipos</option>
+                <option value="beisbol">Béisbol</option>
+                <option value="basquet">Básquet</option>
+            </select>
+
+            <input type="text" id="filtroEquipo" placeholder="Buscar por equipo...">
+        </section>
+
+        <h2>Nuestras Gorras</h2>
+        <div id="productos" class="contenedor-productos">
+        </div>
+    </main>
+
+    <div id="modalCarrito" class="modal">
+        <div class="modal-contenido">
+            <h2>Tu Carrito 🛒</h2>
+            <div id="itemsCarrito"></div>
+            <p id="total">Total: $0</p>
+
+            <div class="botones-carrito">
+                <button id="finalizarCompra">Finalizar compra</button>
+                <button id="cerrarCarrito">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalPago" class="modal">
+        <div class="modal-contenido">
+            <h2>Finalizar Compra</h2>
+            <form id="formPago">
+                <label>Nombre completo:</label>
+                <input type="text" id="nombre" required>
+
+                <label>Correo electrónico:</label>
+                <input type="email" id="correo" required>
+
+                <label>Dirección de envío:</label>
+                <input type="text" id="direccion" required>
+
+                <label>Método de pago:</label>
+                <select id="pago" required>
+                    <option value="">Seleccione...</option>
+                    <option value="tarjeta">Tarjeta de crédito</option>
+                    <option value="debito">Tarjeta de débito</option>
+                    <option value="transferencia">Transferencia bancaria</option>
+                </select>
+
+                <button type="submit">Confirmar compra</button>
+                <button type="button" id="cancelarPago">Cancelar</button>
+            </form>
+        </div>
+    </div>
+
+    <footer id="redes"> <a href=""><i class="bi bi-instagram"></i></a>
+        <a href=""><i class="bi bi-facebook"></i></a>
+        <a href=""><i class="bi bi-twitter-x"></i></a>
+        <a href=""><i class="bi bi-whatsapp"></i></a>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

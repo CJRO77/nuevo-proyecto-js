@@ -1,0 +1,217 @@
+let productos = [
+  {
+    id: 1,
+    nombre: "MLB",
+    tipo: "beisbol",
+    equipo: "Gorra-Yankees",
+    precio: 55000,
+    imagen: "img/gorra-Yankees.jpg",
+  },
+  {
+    id: 2,
+    nombre: "MLB",
+    tipo: "beisbol",
+    equipo: "Gorra-Dodgers",
+    precio: 45500,
+    imagen: "img/gorra-dodgers.jpg",
+  },
+  {
+    id: 3,
+    nombre: "NBA",
+    tipo: "basquet",
+    equipo: "Gorra-Bulls",
+    precio: 48000,
+    imagen: "img/gorra-bulls.jpg",
+  },
+  {
+    id: 4,
+    nombre: "NBA",
+    tipo: "basquet",
+    equipo: "Gorra-Lakers",
+    precio: 50000,
+    imagen: "img/gorra-lakers.jpg",
+  },
+  {
+    id: 5,
+    nombre: "MLB",
+    tipo: "beisbol",
+    equipo: "Gorra-Mets",
+    precio: 54500,
+    imagen: "img/gorra-mets-new.jpg",
+  },
+  {
+    id: 6,
+    nombre: "NBA",
+    tipo: "basquet",
+    equipo: "Gorra-Celtics",
+    precio: 57500,
+    imagen: "img/gorra-celtics.jpg",
+  },
+  {
+    id: 7,
+    nombre: "NBA",
+    tipo: "basquet",
+    equipo: "Gorra-Charlotte",
+    precio: 55000,
+    imagen: "img/gorra-charlotte.jpg",
+  },
+  {
+    id: 8,
+    nombre: "NBA",
+    tipo: "basquet",
+    equipo: "Gorra-Cavaliers",
+    precio: 55500,
+    imagen: "img/gorra-cavaliers.jpg",
+  },
+  {
+    id: 9,
+    nombre: "MLB",
+    tipo: "beisbol",
+    equipo: "Gorra-Pirates",
+    precio: 48000,
+    imagen: "img/gorra-piratas.jpg",
+  },
+  {
+    id: 10,
+    nombre: "MLB",
+    tipo: "beisbol",
+    equipo: "Gorra-Texas",
+    precio: 50000,
+    imagen: "img/gorra-texas.jpg",
+  },
+  {
+    id: 11,
+    nombre: "MLB",
+    tipo: "beisbol",
+    equipo: "Gorra-White Sox",
+    precio: 54500,
+    imagen: "img/gorra-white sox.jpg",
+  },
+  {
+    id: 12,
+    nombre: "NBA",
+    tipo: "basquet",
+    equipo: "Gorra-Brooklyn",
+    precio: 50000,
+    imagen: "img/gorra-brooklyn.jpg",
+  },
+];
+
+const contenedor = document.getElementById("productos");
+const verCarrito = document.getElementById("verCarrito");
+const modal = document.getElementById("modalCarrito");
+const cerrarCarrito = document.getElementById("cerrarCarrito");
+const itemsCarrito = document.getElementById("itemsCarrito");
+const contador = document.getElementById("contador");
+const total = document.getElementById("total");
+const filtroTipo = document.getElementById("filtroTipo");
+const filtroEquipo = document.getElementById("filtroEquipo");
+const finalizarCompra = document.getElementById("finalizarCompra");
+
+const modalPago = document.getElementById("modalPago");
+const formPago = document.getElementById("formPago");
+const cancelarPago = document.getElementById("cancelarPago");
+
+let carrito = [];
+
+function mostrarProductos(lista) {
+  contenedor.innerHTML = "";
+  lista.forEach((prod) => {
+    const card = document.createElement("div");
+    card.classList.add("card");
+    card.innerHTML = `
+            <img src="${prod.imagen}" alt="${prod.nombre}">
+            <h3>${prod.nombre}</h3>
+            <p>${prod.equipo.toUpperCase()}</p>
+            <p>$${prod.precio}</p>
+            <button onclick="agregarAlCarrito(${
+              prod.id
+            })">Agregar al carrito</button>
+        `;
+    contenedor.appendChild(card);
+  });
+}
+
+mostrarProductos(productos);
+
+filtroTipo.addEventListener("change", aplicarFiltros);
+filtroEquipo.addEventListener("input", aplicarFiltros);
+
+function aplicarFiltros() {
+  const tipoSeleccionado = filtroTipo.value;
+  const textoBusqueda = filtroEquipo.value.toLowerCase();
+
+  let filtrados = productos;
+
+  if (tipoSeleccionado !== "todos") {
+    filtrados = filtrados.filter((p) => p.tipo === tipoSeleccionado);
+  }
+
+  if (textoBusqueda.trim() !== "") {
+    filtrados = filtrados.filter((p) =>
+      p.equipo.toLowerCase().includes(textoBusqueda)
+    );
+  }
+
+  mostrarProductos(filtrados);
+}
+
+function agregarAlCarrito(id) {
+  const producto = productos.find((p) => p.id === id);
+  carrito.push(producto);
+  actualizarCarrito();
+}
+
+function actualizarCarrito() {
+  contador.textContent = carrito.length;
+  itemsCarrito.innerHTML = "";
+
+  carrito.forEach((item, index) => {
+    const div = document.createElement("div");
+    div.innerHTML = `
+            <p>${item.nombre} - $${item.precio}</p>
+            <button onclick="eliminarDelCarrito(${index})">❌</button>
+        `;
+    itemsCarrito.appendChild(div);
+  });
+
+  const totalCompra = carrito.reduce((acc, prod) => acc + prod.precio, 0);
+  total.textContent = `Total: $${totalCompra}`;
+}
+
+function eliminarDelCarrito(indice) {
+  carrito.splice(indice, 1);
+  actualizarCarrito();
+}
+
+verCarrito.addEventListener("click", () => {
+  modal.style.display = "flex";
+});
+
+cerrarCarrito.addEventListener("click", () => {
+  modal.style.display = "none";
+});
+
+finalizarCompra.addEventListener("click", () => {
+  if (carrito.length === 0) {
+    alert("Tu carrito está vacío");
+    return;
+  }
+  modal.style.display = "none";
+  modalPago.style.display = "flex";
+});
+
+cancelarPago.addEventListener("click", () => {
+  modalPago.style.display = "none";
+});
+
+formPago.addEventListener("submit", (e) => {
+  e.preventDefault();
+  alert(
+    "✅ ¡Compra realizada con éxito! Gracias por tu pedido, " +
+      document.getElementById("nombre").value
+  );
+  carrito = [];
+  actualizarCarrito();
+  modalPago.style.display = "none";
+});
