@@ -160,6 +160,14 @@ function agregarAlCarrito(id) {
   const producto = productos.find((p) => p.id === id);
   carrito.push(producto);
   actualizarCarrito();
+
+   Swal.fire({
+    title: 'Producto agregado',
+    text: `${producto.nombre} ${producto.equipo} se agregó al carrito`,
+    icon: 'success',
+    timer: 1500,
+    showConfirmButton: false
+  });
 }
 
 function actualizarCarrito() {
@@ -173,6 +181,7 @@ function actualizarCarrito() {
             <button onclick="eliminarDelCarrito(${index})">❌</button>
         `;
     itemsCarrito.appendChild(div);
+    
   });
 
   const totalCompra = carrito.reduce((acc, prod) => acc + prod.precio, 0);
@@ -180,8 +189,29 @@ function actualizarCarrito() {
 }
 
 function eliminarDelCarrito(indice) {
-  carrito.splice(indice, 1);
-  actualizarCarrito();
+  const producto = carrito[indice];
+
+  Swal.fire({
+    title: '¿Eliminar producto?',
+    text: `¿Querés quitar ${producto.nombre} ${producto.equipo} del carrito?`,
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'Sí, eliminar',
+    cancelButtonText: 'Cancelar',
+    reverseButtons: true
+  }).then((result) => {
+    if (result.isConfirmed) {
+      carrito.splice(indice, 1);
+      actualizarCarrito();
+
+      Swal.fire({
+        title: 'Producto eliminado',
+        icon: 'success',
+        timer: 1200,
+        showConfirmButton: false
+      });
+    }
+  });
 }
 
 verCarrito.addEventListener("click", () => {
@@ -215,3 +245,36 @@ formPago.addEventListener("submit", (e) => {
   actualizarCarrito();
   modalPago.style.display = "none";
 });
+
+async function obtenerProductos() {
+  try {
+    // simulamos demora de red
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+
+    // simulamos posible error
+    if (Math.random() < 0.1) {
+      throw new Error("Error al cargar productos");
+    }
+
+    return productos;
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+}
+
+Toastify({
+  text: "🔥 Envío gratis en compras mayores a $90.000",
+  duration: 4000,
+  gravity: "top",
+  position: "center",
+  offset: {
+    y: 60 
+  },
+  style: {
+    background: "#000",
+    borderRadius: "12px",
+    fontSize: "16px"
+
+  }
+}).showToast();
