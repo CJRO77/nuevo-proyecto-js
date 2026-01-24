@@ -112,7 +112,7 @@ const modalPago = document.getElementById("modalPago");
 const formPago = document.getElementById("formPago");
 const cancelarPago = document.getElementById("cancelarPago");
 
-let carrito = [];
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
 
 function mostrarProductos(lista) {
   contenedor.innerHTML = "";
@@ -133,6 +133,7 @@ function mostrarProductos(lista) {
 }
 
 mostrarProductos(productos);
+actualizarCarrito();
 
 filtroTipo.addEventListener("change", aplicarFiltros);
 filtroEquipo.addEventListener("input", aplicarFiltros);
@@ -149,7 +150,7 @@ function aplicarFiltros() {
 
   if (textoBusqueda.trim() !== "") {
     filtrados = filtrados.filter((p) =>
-      p.equipo.toLowerCase().includes(textoBusqueda)
+      p.equipo.toLowerCase().includes(textoBusqueda),
     );
   }
 
@@ -159,15 +160,24 @@ function aplicarFiltros() {
 function agregarAlCarrito(id) {
   const producto = productos.find((p) => p.id === id);
   carrito.push(producto);
+  guardarCarrito();
   actualizarCarrito();
 
-   Swal.fire({
-    title: 'Producto agregado',
+  Swal.fire({
+    title: "Producto agregado",
     text: `${producto.nombre} ${producto.equipo} se agregó al carrito`,
-    icon: 'success',
+    icon: "success",
     timer: 1500,
-    showConfirmButton: false
+    showConfirmButton: false,
   });
+
+   setTimeout(() => {
+    mostrarPromoSuscripcion();
+  }, 1600);
+}
+
+function guardarCarrito() {
+  localStorage.setItem("carrito", JSON.stringify(carrito));
 }
 
 function actualizarCarrito() {
@@ -181,7 +191,6 @@ function actualizarCarrito() {
             <button onclick="eliminarDelCarrito(${index})">❌</button>
         `;
     itemsCarrito.appendChild(div);
-    
   });
 
   const totalCompra = carrito.reduce((acc, prod) => acc + prod.precio, 0);
@@ -192,23 +201,24 @@ function eliminarDelCarrito(indice) {
   const producto = carrito[indice];
 
   Swal.fire({
-    title: '¿Eliminar producto?',
+    title: "¿Eliminar producto?",
     text: `¿Querés quitar ${producto.nombre} ${producto.equipo} del carrito?`,
-    icon: 'warning',
+    icon: "warning",
     showCancelButton: true,
-    confirmButtonText: 'Sí, eliminar',
-    cancelButtonText: 'Cancelar',
-    reverseButtons: true
+    confirmButtonText: "Sí, eliminar",
+    cancelButtonText: "Cancelar",
+    reverseButtons: true,
   }).then((result) => {
     if (result.isConfirmed) {
       carrito.splice(indice, 1);
+      guardarCarrito();
       actualizarCarrito();
 
       Swal.fire({
-        title: 'Producto eliminado',
-        icon: 'success',
+        title: "Producto eliminado",
+        icon: "success",
         timer: 1200,
-        showConfirmButton: false
+        showConfirmButton: false,
       });
     }
   });
@@ -239,9 +249,10 @@ formPago.addEventListener("submit", (e) => {
   e.preventDefault();
   alert(
     "✅ ¡Compra realizada con éxito! Gracias por tu pedido, " +
-      document.getElementById("nombre").value
+      document.getElementById("nombre").value,
   );
   carrito = [];
+  localStorage.removeItem("carrito");
   actualizarCarrito();
   modalPago.style.display = "none";
 });
@@ -263,18 +274,28 @@ async function obtenerProductos() {
   }
 }
 
-Toastify({
-  text: "🔥 Envío gratis en compras mayores a $90.000",
-  duration: 4000,
-  gravity: "top",
-  position: "center",
-  offset: {
-    y: 60 
-  },
-  style: {
-    background: "#000",
-    borderRadius: "12px",
-    fontSize: "16px"
+function mostrarPromoSuscripcion() {
+  Swal.fire({
+    title: 'ENTERATE ANTES QUE NADIE',
+    html: `
+      <p style="font-size:16px;margin-bottom:8px;">
+        Promos y lanzamientos exclusivos
+      </p>
+      <input class="swal2-input" placeholder="Nombre">
+      <input class="swal2-input" type="email" placeholder="Correo electrónico">
+    `,
+    confirmButtonText: 'SUSCRIBIRME',
+    showCancelButton: true,
+    cancelButtonText: 'NO QUIERO',
+    confirmButtonColor: '#000',
+    cancelButtonColor: '#e90a0a',
 
-  }
-}).showToast();
+    position: 'bottom-end',
+    backdrop: false,
+    showCloseButton: true,
+    allowOutsideClick: true,
+    customClass: { popup: 'promo-suscripcion-popup'  }, 
+    
+    
+  });
+}

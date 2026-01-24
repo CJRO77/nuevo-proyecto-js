@@ -14,54 +14,61 @@ body {
 
 }
 
-header {
+.custom-navbar {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-
-    background-color: #353a3e;
-    color: black;
-
-    display: flex;
-    justify-content: space-between;
+    height: 110px;
+    background-color: #4a555e;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
     align-items: center;
 
-    padding: 10px 20px;
+    padding: 0 20px;
     z-index: 1000;
-
 }
 
-
-.logo img {
-    height: 80px;
-    width: auto;
+.nav-left img {
+    height: 100px;
 }
 
-header h1 {
-    color: #ffffff;
-    font-size: 1.6rem;
+.nav-center h1 {
+    text-align: center;
+    color: rgb(207, 247, 7);
+    font-size: 3.5rem;
+    font-family: condiment, cursive;
+    margin: 0;
+}
+
+.nav-right button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
 }
 
 @media (max-width: 768px) {
-    header {
-        flex-direction: column;
+    .custom-navbar {
+        grid-template-columns: 1fr;
+        height: auto;
         gap: 10px;
+        padding: 15px;
         text-align: center;
     }
 
-    .logo img {
+    .nav-left img {
         height: 60px;
-    }
-
-    header h1 {
-        font-size: 1.3rem;
     }
 }
 
 main {
     padding-top: 110px;
     background-color: rgba(0, 0, 0, 0.6);
+    padding-top: 110px;
 }
 
 @media (max-width: 768px) {
@@ -82,6 +89,7 @@ main {
 .carrito button:hover {
     background-color: #e63232;
 }
+
 
 h2 {
     text-align: center;
@@ -307,6 +315,27 @@ em {
     font-style: italic;
     font-weight: bold;
 }
+
+.swal2-popup {
+  background: #111 !important;
+  color: #fff;
+  border-radius: 14px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.5);
+}
+.swal2-title {
+  color: #ffffff;
+}
+
+.swal2-html-container {
+  color: #ffffff;
+}
+
+.swal2-input {
+  height: 30px !important;
+  font-size: 0.85rem;
+  margin: 0.4rem auto !important;
+}
+
 
 footer {
 
