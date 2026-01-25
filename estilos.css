@@ -20,7 +20,7 @@ body {
     left: 0;
     width: 100%;
     height: 110px;
-    background-color: #4a555e;
+    background-color: #fff;
     display: grid;
     grid-template-columns: auto 1fr auto;
     align-items: center;
@@ -35,7 +35,7 @@ body {
 
 .nav-center h1 {
     text-align: center;
-    color: rgb(207, 247, 7);
+    color: rgb(7, 15, 247);
     font-size: 3.5rem;
     font-family: condiment, cursive;
     margin: 0;
@@ -93,6 +93,7 @@ main {
 
 h2 {
     text-align: center;
+    background-color: #7c7878;
     color: #ffffff;
     font-size: 1.6rem;
     margin: 10px 0;
@@ -103,7 +104,6 @@ h2::after {
     display: block;
     width: 180px;
     height: 2px;
-    background-color: #ffbe0b;
     margin: 8px auto 0;
 }
 
@@ -317,24 +317,77 @@ em {
 }
 
 .swal2-popup {
-  background: #111 !important;
-  color: #fff;
-  border-radius: 14px;
-  box-shadow: 0 15px 40px rgba(0,0,0,.5);
+    background: #111 !important;
+    color: #fff;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .5);
 }
+
 .swal2-title {
-  color: #ffffff;
+    color: #ffffff;
 }
 
 .swal2-html-container {
-  color: #ffffff;
+    color: #ffffff;
 }
 
 .swal2-input {
-  height: 30px !important;
-  font-size: 0.85rem;
-  margin: 0.4rem auto !important;
+    height: 30px !important;
+    font-size: 0.85rem;
+    margin: 0.4rem auto !important;
 }
+
+.tipos-gorra {
+    padding: 60px 20px;
+}
+
+.tipos-gorra h2 {
+    text-align: center;
+    background-color: #7c7878;
+    color: #ffffff;
+    font-size: 1.6rem;
+    margin: 10px 0;
+    
+}
+
+
+.contenedor-gorras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    
+
+}
+
+.card-gorra {
+    background: #000;
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s ease;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.card-gorra img {
+    width: 100%;
+    max-width: 180px;
+    margin-bottom: 15px;
+}
+
+.card-gorra p {
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #fff;
+    border-top: #ffffff solid 2px;
+    padding-top: 10px;
+
+}
+
+.card-gorra:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
 
 
 footer {
@@ -342,15 +395,36 @@ footer {
     bottom: 0;
     left: 0;
     width: 100%;
-    background-color: #393d42;
-    color: white;
+    background-color: #fff;
+    color: #000;
     text-align: center;
     padding: 15px 0;
     z-index: 10;
 }
 
+.footer-col {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+.footer-col img
+{
+    height: 100px;
+    padding: 10px;
+}
+
+.footer-social {
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 0;
+}
+
+
 footer a i {
-    color: white;
+
+    color: #ffffff;
     font-size: 1.6rem;
     margin: 15px;
     transition: 0.1s;
@@ -382,8 +456,7 @@ footer a i:hover {
 }
 
 @media (max-width: 480px) {
-    footer a i {
-        font-size: 30px;
-        margin: 10px;
+    .footer-info {
+        display: none;
     }
 }
