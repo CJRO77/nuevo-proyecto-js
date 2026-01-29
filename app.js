@@ -95,6 +95,102 @@ let productos = [
     precio: 50000,
     imagen: "img/gorra-brooklyn.jpg",
   },
+  {
+    id: 13,
+    nombre: "MLB",
+    tipo: "beisbol",
+    equipo: "Gorra-Florida Marlins",
+    precio: 55000,
+    imagen: "img/gorra-marlins.jpg",
+  },
+  {
+    id: 14,
+    nombre: "MLB",
+    tipo: "beisbol",
+    equipo: "Gorra-milwaukee brewers",
+    precio: 45500,
+    imagen: "img/gorra-milwaukee.jpg",
+  },
+  {
+    id: 15,
+    nombre: "Formula1",
+    tipo: "Automovilismo",
+    equipo: "Gorra-hass f1",
+    precio: 48000,
+    imagen: "img/gorra-hass.jpg",
+  },
+  {
+    id: 16,
+    nombre: "Formula1",
+    tipo: "Automovilismo",
+    equipo: "Gorra-mclaren F1",
+    precio: 50000,
+    imagen: "img/gorra-mclaren.jpg",
+  },
+  {
+    id: 17,
+    nombre: "Formula1",
+    tipo: "Automovilismo",
+    equipo: "Gorra-redbull F1",
+    precio: 54500,
+    imagen: "img/gorra-redbull2.jpg",
+  },
+  {
+    id: 18,
+    nombre: "Formula1",
+    tipo: "Automovilismo",
+    equipo: "Gorra-williams F1",
+    precio: 57500,
+    imagen: "img/gorra-williams.jpg",
+  },
+  {
+    id: 19,
+    nombre: "NBA",
+    tipo: "basquet",
+    equipo: "Gorra-jordan NBA",
+    precio: 55000,
+    imagen: "img/gorra-jordan.jpg",
+  },
+  {
+    id: 20,
+    nombre: "NBA",
+    tipo: "basquet",
+    equipo: "Gorra-NEW YORK KINICKS",
+    precio: 55500,
+    imagen: "img/gorra-newyorkknicks.jpg",
+  },
+  {
+    id: 21,
+    nombre: "MLB",
+    tipo: "beisbol",
+    equipo: "Gorra-kansas city",
+    precio: 48000,
+    imagen: "img/gorra-kansascity.jpg",
+  },
+  {
+    id: 22,
+    nombre: "Formula1",
+    tipo: "Automovilismo",
+    equipo: "Gorra-alpine F1",
+    precio: 50000,
+    imagen: "img/gorra-alpine.jpg",
+  },
+  {
+    id: 23,
+    nombre: "MLB",
+    tipo: "beisbol",
+    equipo: "Gorra-cardenales san luis",
+    precio: 54500,
+    imagen: "img/gorra-cardenales.jpg",
+  },
+  {
+    id: 24,
+    nombre: "NBA",
+    tipo: "basquet",
+    equipo: "Gorra-chicago bulls",
+    precio: 50000,
+    imagen: "img/gorra-chicagobulls2.jpg",
+  },
 ];
 
 const contenedor = document.getElementById("productos");
@@ -171,7 +267,7 @@ function agregarAlCarrito(id) {
     showConfirmButton: false,
   });
 
-   setTimeout(() => {
+  setTimeout(() => {
     mostrarPromoSuscripcion();
   }, 1600);
 }
@@ -206,7 +302,9 @@ function eliminarDelCarrito(indice) {
     icon: "warning",
     showCancelButton: true,
     confirmButtonText: "Sí, eliminar",
+    confirmButtonColor: "#f4a600",
     cancelButtonText: "Cancelar",
+    cancelButtonColor: "#e90a0a",
     reverseButtons: true,
   }).then((result) => {
     if (result.isConfirmed) {
@@ -276,7 +374,7 @@ async function obtenerProductos() {
 
 function mostrarPromoSuscripcion() {
   Swal.fire({
-    title: 'ENTERATE ANTES QUE NADIE',
+    title: "ENTERATE ANTES QUE NADIE",
     html: `
       <p style="font-size:16px;margin-bottom:8px;">
         Promos y lanzamientos exclusivos
@@ -284,18 +382,16 @@ function mostrarPromoSuscripcion() {
       <input class="swal2-input" placeholder="Nombre">
       <input class="swal2-input" type="email" placeholder="Correo electrónico">
     `,
-    confirmButtonText: 'SUSCRIBIRME',
+    confirmButtonText: "SUSCRIBIRME",
     showCancelButton: true,
-    cancelButtonText: 'NO QUIERO',
-    confirmButtonColor: '#000',
-    cancelButtonColor: '#e90a0a',
+    cancelButtonText: "NO QUIERO",
+    confirmButtonColor: "#f4a600",
+    cancelButtonColor: "#e90a0a",
 
-    position: 'bottom-end',
+    position: "bottom-end",
     backdrop: false,
     showCloseButton: true,
     allowOutsideClick: true,
-    customClass: { popup: 'promo-suscripcion-popup'  }, 
-    
-    
+    customClass: { popup: "promo-suscripcion-popup" },
   });
 }

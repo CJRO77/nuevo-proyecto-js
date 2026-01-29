@@ -19,13 +19,12 @@ body {
     top: 0;
     left: 0;
     width: 100%;
-    height: 110px;
-    background-color: #fff;
+    height: 90px;
+    background: #54595F;
     display: grid;
     grid-template-columns: auto 1fr auto;
     align-items: center;
-
-    padding: 0 20px;
+    padding: 0 30px;
     z-index: 1000;
 }
 
@@ -35,10 +34,19 @@ body {
 
 .nav-center h1 {
     text-align: center;
-    color: rgb(7, 15, 247);
+    color: #ffffff;
+    font-weight: bold;
     font-size: 3.5rem;
-    font-family: condiment, cursive;
+    letter-spacing: 2px;
+    line-height: 1;
+    font-family: "Bungee", sans-serif;
     margin: 0;
+    text-shadow:
+        1px 1px 0 #1c3d73,
+        2px 2px 0 #1c3d73,
+        3px 3px 0 #0e2547,
+        4px 4px 0 #0e2547,
+        5px 5px 0 #081a33;
 }
 
 .nav-right button {
@@ -54,11 +62,12 @@ body {
 @media (max-width: 768px) {
     .custom-navbar {
         grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
         height: auto;
         gap: 10px;
-        padding: 15px;
-        text-align: center;
+        justify-items: center;
     }
+
 
     .nav-left img {
         height: 60px;
@@ -93,10 +102,16 @@ main {
 
 h2 {
     text-align: center;
-    background-color: #7c7878;
+    background-color: #54595F;
     color: #ffffff;
     font-size: 1.6rem;
     margin: 10px 0;
+    text-shadow:
+        1px 1px 0 #1c3d73,
+        2px 2px 0 #1c3d73,
+        3px 3px 0 #0e2547,
+        4px 4px 0 #0e2547,
+        5px 5px 0 #081a33;
 }
 
 h2::after {
@@ -110,7 +125,7 @@ h2::after {
 .contenedor-productos {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    gap: 30px;
     max-width: 1200px;
     margin: auto;
     padding: 20px;
@@ -130,12 +145,12 @@ h2::after {
 }
 
 .card {
-    background-color: #ffffff;
-    border-radius: 10px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    background-color: #eb5d0a;
+    border-radius: 8px;
     overflow: hidden;
     text-align: center;
     transition: transform 0.2s;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
 }
 
 .card:hover {
@@ -149,7 +164,7 @@ h2::after {
 }
 
 .card h3 {
-    margin: 15px 0 5px;
+    margin: 2px 0 5px;
 }
 
 .card p:last-of-type {
@@ -191,10 +206,13 @@ h2::after {
     font-weight: bold;
 }
 
-.modal h2 {
+.modal h3 {
+    background-color: #e90a0a;
     color: #000;
-    font-size: 35px;
+    font-size: 30px;
     font-weight: bold;
+    text-align: center;
+    
 }
 
 .modal-contenido {
@@ -223,7 +241,6 @@ h2::after {
     justify-content: center;
     gap: 15px;
     padding: 20px;
-    background-color: rgba(23, 64, 139, 0.9);
     margin-bottom: 15px;
 }
 
@@ -232,7 +249,7 @@ h2::after {
     flex: 1;
     padding: 10px;
     font-size: 16px;
-    border: 1px solid #ccc;
+    border: 1px solid #000;
     border-radius: 6px;
 }
 
@@ -244,7 +261,8 @@ h2::after {
 
     .filtros select,
     .filtros input {
-        width: 100%;
+        width: 300px;
+        padding: 10px;
     }
 }
 
@@ -267,9 +285,8 @@ h2::after {
 
 
 .botones-carrito button:hover {
-    background-color: #0685f5;
+    background-color: #e90a0a;
 }
-
 
 #formPago {
     display: flex;
@@ -317,13 +334,14 @@ em {
 }
 
 .swal2-popup {
-    background: #111 !important;
+    background: #000 !important;
     color: #fff;
     border-radius: 14px;
     box-shadow: 0 15px 40px rgba(0, 0, 0, .5);
 }
 
 .swal2-title {
+    background-color: #000;
     color: #ffffff;
 }
 
@@ -343,11 +361,11 @@ em {
 
 .tipos-gorra h2 {
     text-align: center;
-    background-color: #7c7878;
+    background-color: #54595F;
     color: #ffffff;
     font-size: 1.6rem;
     margin: 10px 0;
-    
+
 }
 
 
@@ -355,7 +373,7 @@ em {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 30px;
-    
+
 
 }
 
@@ -395,7 +413,7 @@ footer {
     bottom: 0;
     left: 0;
     width: 100%;
-    background-color: #fff;
+    background: linear-gradient(180deg, #ffffff, #f2f2f2);
     color: #000;
     text-align: center;
     padding: 15px 0;
@@ -406,14 +424,14 @@ footer {
     margin-bottom: 20px;
     font-size: 20px;
 }
-.footer-col img
-{
+
+.footer-col img {
     height: 100px;
     padding: 10px;
 }
 
 .footer-social {
-    background-color: #000;
+    background: #54595F;
     display: flex;
     justify-content: center;
     align-items: center;
